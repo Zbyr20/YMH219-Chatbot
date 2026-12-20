@@ -121,6 +121,6 @@ Chatbot/
 
 ## Öğrenci Bilgileri
 
-- **Ad Soyad:** _Adınızı yazın_
-- **Öğrenci No:** _Numaranızı yazın_
+- **Ad Soyad:** Zübeyir Aslan
+- **Öğrenci No:** 240541099
 - **Ders:** Nesne Tabanlı Programlama (YMH 219)
