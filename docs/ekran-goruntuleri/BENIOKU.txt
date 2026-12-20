@@ -1,3 +1,0 @@
-Bu klasöre README için iki ekran görüntüsü koyun:
-- sohbet.png      : bağlamı koruyan bir sohbet
-- hata-mesaji.png : Ollama kapalıyken hata mesajı
