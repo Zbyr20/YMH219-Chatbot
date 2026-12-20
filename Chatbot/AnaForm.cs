@@ -294,6 +294,8 @@ namespace Chatbot
             rtbSohbet.SelectionLength = 0;
             rtbSohbet.SelectionColor = renk;
             rtbSohbet.SelectionFont = new Font(rtbSohbet.Font, stil);
+            rtbSohbet.SelectionIndent = 12;      // metin sol kenara yapışmasın
+            rtbSohbet.SelectionRightIndent = 12;
             rtbSohbet.AppendText(metin);
             rtbSohbet.ScrollToCaret(); // En son mesaj görünsün
         }

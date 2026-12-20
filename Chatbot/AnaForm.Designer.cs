@@ -51,7 +51,10 @@ namespace Chatbot
             pnlUst.Controls.Add(btnAc);
             pnlUst.Controls.Add(btnTemizle);
             pnlUst.Dock = DockStyle.Top;
-            pnlUst.Height = 44;
+            // Boyutu açıkça veriyoruz: Anchor'lı butonlar sağ kenara olan uzaklığı bu genişliğe göre hesaplar.
+            // Verilmezse panel 200 piksel genişlikte başlar ve sağa yaslı butonlar form dışına kayar.
+            pnlUst.Location = new Point(0, 0);
+            pnlUst.Size = new Size(880, 44);
             pnlUst.Name = "pnlUst";
             //
             // lblModel
@@ -122,6 +125,8 @@ namespace Chatbot
             rtbSohbet.BackColor = Color.White;
             rtbSohbet.BorderStyle = BorderStyle.None;
             rtbSohbet.Dock = DockStyle.Fill;
+            rtbSohbet.Location = new Point(0, 44);
+            rtbSohbet.Size = new Size(880, 442);
             rtbSohbet.Font = new Font("Segoe UI", 10.5F);
             rtbSohbet.Name = "rtbSohbet";
             rtbSohbet.ReadOnly = true;
@@ -133,7 +138,8 @@ namespace Chatbot
             pnlAlt.Controls.Add(btnGonder);
             pnlAlt.Controls.Add(btnIptal);
             pnlAlt.Dock = DockStyle.Bottom;
-            pnlAlt.Height = 92;
+            pnlAlt.Location = new Point(0, 486);
+            pnlAlt.Size = new Size(880, 92);
             pnlAlt.Name = "pnlAlt";
             //
             // txtMesaj
