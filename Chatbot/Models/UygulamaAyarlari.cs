@@ -18,7 +18,7 @@ namespace Chatbot.Models
         public string Model { get; set; } = "qwen3-4b";
 
         /// <summary>
-        /// Qwen3 cevap vermeden önce uzun uzun "düşünür" (&lt;think&gt;). true ise talimatın sonuna "/no_think" eklenir;
+        /// Qwen3 cevap vermeden önce uzun uzun "düşünür" (&lt;think&gt;). true ise son kullanıcı mesajının sonuna "/no_think" eklenir;
         /// cevaplar yaklaşık 10 kat hızlı gelir.
         /// </summary>
         public bool DusunmeyiKapat { get; set; } = true;

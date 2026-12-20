@@ -192,13 +192,16 @@ namespace Chatbot.Services
         {
             var liste = new List<ApiMesaj>();
 
-            // Qwen3'e özel: talimatın sonundaki "/no_think" modelin uzun düşünme bölümünü kapatır.
-            string talimat = _dusunmeyiKapat ? (SistemTalimati + " /no_think").Trim() : SistemTalimati;
-            if (!string.IsNullOrWhiteSpace(talimat))
-                liste.Add(new ApiMesaj(Roller.Sistem, talimat));
+            if (!string.IsNullOrWhiteSpace(SistemTalimati))
+                liste.Add(new ApiMesaj(Roller.Sistem, SistemTalimati));
 
             foreach (Mesaj m in _gecmis.TakeLast(AzamiBaglamMesaji))
                 liste.Add(new ApiMesaj(m.Rol, m.Icerik));
+
+            // Qwen3'e özel: son kullanıcı mesajının sonuna eklenen "/no_think" modelin uzun düşünme bölümünü kapatır.
+            // Sadece giden istekte eklenir; geçmişteki mesaj ve ekranda görünen metin değişmez.
+            if (_dusunmeyiKapat && liste.Count > 0 && liste[^1].Rol == Roller.Kullanici)
+                liste[^1] = liste[^1] with { Icerik = liste[^1].Icerik + " /no_think" };
 
             return liste;
         }
