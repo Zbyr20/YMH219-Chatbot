@@ -287,7 +287,7 @@ namespace Chatbot
         /// <summary>
         /// Model "düz metin yaz" talimatına rağmen bazen Markdown kullanır. RichTextBox bunu biçimlendiremez,
         /// yıldızlar ve diyezler olduğu gibi görünür. Bu yüzden en sık işaretleri ekrana yazmadan önce sileriz:
-        /// **kalın**, __kalın__, satır başındaki ### başlıklar ve ``` kod çitleri.
+        /// **kalın**, __kalın__, `kod`, satır başındaki ### başlıklar, --- çizgileri ve ``` kod çitleri.
         /// </summary>
         private static string MarkdownTemizle(string metin)
         {
@@ -295,6 +295,8 @@ namespace Chatbot
             metin = Regex.Replace(metin, @"^#{1,6}\s+", string.Empty, RegexOptions.Multiline);         // ### Başlık
             metin = Regex.Replace(metin, @"\*\*(.+?)\*\*", "$1");                                         // **kalın**
             metin = Regex.Replace(metin, @"__(.+?)__", "$1");                                             // __kalın__
+            metin = Regex.Replace(metin, @"`([^`\n]+)`", "$1");                                          // `kod`
+            metin = Regex.Replace(metin, @"^\s*(-{3,}|\*{3,})\s*$", string.Empty, RegexOptions.Multiline); // --- ayırıcı çizgi
             return metin.Trim();
         }
 
