@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using Chatbot.Models;
 using Chatbot.Services;
 
@@ -278,7 +279,23 @@ namespace Chatbot
             Color renk = kullaniciMi ? Color.RoyalBlue : Color.SeaGreen;
 
             RenkliEkle($"{baslik}  ·  {mesaj.Zaman:HH:mm}\n", renk, FontStyle.Bold);
-            RenkliEkle(mesaj.Icerik + "\n\n", Color.Black, FontStyle.Regular);
+            // Botun cevabındaki Markdown işaretleri sadece ekranda temizlenir; geçmişteki metin değişmez.
+            string icerik = kullaniciMi ? mesaj.Icerik : MarkdownTemizle(mesaj.Icerik);
+            RenkliEkle(icerik + "\n\n", Color.Black, FontStyle.Regular);
+        }
+
+        /// <summary>
+        /// Model "düz metin yaz" talimatına rağmen bazen Markdown kullanır. RichTextBox bunu biçimlendiremez,
+        /// yıldızlar ve diyezler olduğu gibi görünür. Bu yüzden en sık işaretleri ekrana yazmadan önce sileriz:
+        /// **kalın**, __kalın__, satır başındaki ### başlıklar ve ``` kod çitleri.
+        /// </summary>
+        private static string MarkdownTemizle(string metin)
+        {
+            metin = Regex.Replace(metin, @"^\s*```[^\n]*\n?", string.Empty, RegexOptions.Multiline); // ```csharp satırları
+            metin = Regex.Replace(metin, @"^#{1,6}\s+", string.Empty, RegexOptions.Multiline);         // ### Başlık
+            metin = Regex.Replace(metin, @"\*\*(.+?)\*\*", "$1");                                         // **kalın**
+            metin = Regex.Replace(metin, @"__(.+?)__", "$1");                                             // __kalın__
+            return metin.Trim();
         }
 
         /// <summary>Uygulamanın kendi bilgilendirme mesajları (modelden gelmez, geçmişe eklenmez).</summary>
