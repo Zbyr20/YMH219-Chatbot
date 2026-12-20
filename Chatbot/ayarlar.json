@@ -1,0 +1,10 @@
+{
+  // "otomatik": Foundry Local'ın adresi her açılışta "foundry server status" ile bulunur (port değişse bile).
+  // Başka bir sunucu için adresi elle yazın, ör. LM Studio: "http://localhost:1234/v1/"
+  "SunucuAdresi": "otomatik",
+  "Model": "qwen3-4b-cuda-gpu",
+  // Qwen3'ün uzun <think> bölümünü kapatır, cevaplar çok daha hızlı gelir.
+  "DusunmeyiKapat": true,
+  "ZamanAsimiSaniye": 180,
+  "ApiAnahtari": ""
+}

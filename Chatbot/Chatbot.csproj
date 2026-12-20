@@ -10,4 +10,10 @@
     <AssemblyName>Chatbot</AssemblyName>
   </PropertyGroup>
 
+  <ItemGroup>
+    <!-- Ayar dosyası derlemede .exe'nin yanına kopyalanır -->
+    <None Update="ayarlar.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="ayarlar.Local.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
